@@ -45,12 +45,38 @@ The CVDownloadManager is integrated into the main CVForm component and automatic
 - Stores user preferences in localStorage
 - Implements error handling for PDF generation failures
 - Provides loading states during PDF generation
+- **Enforces page limits by truncating content** when necessary
+- **Applies template-specific styling** for different visual layouts
+
+## Page Limit Enforcement
+
+The page limit functionality works by intelligently truncating content based on the selected limit:
+
+- **1 Page**: Content is significantly condensed, showing only essential information
+- **2 Pages**: Content is moderately condensed to fit within two pages
+- **3+ Pages**: All content is included without truncation
+
+Sections are truncated in this order of priority:
+1. Skills (limited to 3 items for 1 page)
+2. Experience (limited to 3 items for 1 page, 8 items for 2 pages)
+3. Projects (limited to 2 items for 1 page, 5 items for 2 pages)
+4. Education (limited to 1 item for 1 page)
+5. Certifications (limited to 1 item for 1 page)
+6. Extracurricular/Languages/Interests (may be omitted for 1 page)
+
+## Template Options
+
+- **Classic**: Traditional single-column layout
+- **Modern**: Two-column layout with sidebar
+- **Minimal**: Clean, spacious design
+- **Executive**: Formal layout for senior positions
 
 ## Testing
 
 - Unit tests for component rendering and interactions
 - Integration tests for the complete download workflow
 - Mocked PDF generation for reliable testing
+- Page limit enforcement tests
 
 ## Future Enhancements
 

@@ -51,29 +51,34 @@ export const DEFAULT_DOWNLOAD_SETTINGS = {
   pageLimit: 2,
   fontSize: 11,
   margins: {
-    top: 40,
-    bottom: 40,
-    left: 40,
-    right: 40
+    top: 30,
+    bottom: 30,
+    left: 35,
+    right: 35
   },
   spacing: {
-    sectionGap: 15,
-    lineHeight: 1.4
+    sectionGap: 12,
+    lineHeight: 1.3
   },
   smartFitting: {
     enabled: true,
     prioritizeJobRelevant: true,
-    compressionLevel: 'moderate'
+    compressionLevel: 'moderate',
+    preventOverflow: true
   },
   colorScheme: 'black'
 };
 
 // Template options
 export const TEMPLATE_OPTIONS = [
-  { id: 'classic', name: 'Classic', description: 'Traditional single-column layout' },
-  { id: 'modern', name: 'Modern', description: 'Two-column layout with sidebar' },
-  { id: 'minimal', name: 'Minimal', description: 'Clean, spacious design' },
-  { id: 'executive', name: 'Executive', description: 'Formal layout for senior positions' }
+  { id: 'classic', name: 'Classic', description: 'Traditional single-column layout with clean typography' },
+  { id: 'modern', name: 'Modern', description: 'Two-column layout with accent colors and modern styling' },
+  { id: 'minimal', name: 'Minimal', description: 'Ultra-clean design with maximum white space' },
+  { id: 'executive', name: 'Executive', description: 'Formal layout optimized for senior leadership roles' },
+  { id: 'creative', name: 'Creative', description: 'Bold design with visual elements for creative industries' },
+  { id: 'technical', name: 'Technical', description: 'Structured layout perfect for engineering and tech roles' },
+  { id: 'academic', name: 'Academic', description: 'Research-focused layout for academic and scientific positions' },
+  { id: 'compact', name: 'Compact', description: 'Dense layout that maximizes content in minimal space' }
 ];
 
 // Page limit options
@@ -94,7 +99,10 @@ export const FONT_SIZE_OPTIONS = [
 
 // Color scheme options
 export const COLOR_SCHEME_OPTIONS = [
-  { id: 'black', name: 'Black', description: 'Classic black text' },
-  { id: 'navy', name: 'Navy', description: 'Professional navy blue' },
-  { id: 'charcoal', name: 'Charcoal', description: 'Modern charcoal gray' }
+  { id: 'black', name: 'Classic Black', description: 'Traditional black text on white' },
+  { id: 'navy', name: 'Professional Navy', description: 'Deep navy blue for corporate environments' },
+  { id: 'charcoal', name: 'Modern Charcoal', description: 'Sophisticated dark gray' },
+  { id: 'teal', name: 'Tech Teal', description: 'Modern teal accent for tech roles' },
+  { id: 'burgundy', name: 'Executive Burgundy', description: 'Rich burgundy for senior positions' },
+  { id: 'forest', name: 'Forest Green', description: 'Professional green for consulting/finance' }
 ];

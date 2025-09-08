@@ -40,6 +40,10 @@ const CVDownloadManager = ({ formData, jobDescription }) => {
     setSettings(prev => ({ ...prev, template }));
   };
 
+  const handleSettingsChange = (newSettings) => {
+    setSettings(newSettings);
+  };
+
   // Alternative PDF generation using jsPDF (fallback method)
   const generatePDFWithJsPDF = async (downloadSettings) => {
     const sanitizedData = sanitizeFormData(formData);
@@ -260,18 +264,51 @@ const CVDownloadManager = ({ formData, jobDescription }) => {
         settings={settings}
         onPageLimitChange={handlePageLimitChange}
         onTemplateChange={handleTemplateChange}
+        onSettingsChange={handleSettingsChange}
+        formData={formData}
       />
                 
       {/* Note about downloading with invalid data */}
       <div className={styles.note}>
-        <p>Note: You can download your CV even with invalid URLs or email addresses. Invalid data will be removed from the PDF.</p>
+        <p>💡 <strong>Smart PDF Generation:</strong> Invalid URLs and empty fields are automatically cleaned up. 
+        Content is intelligently fitted to your selected page limit.</p>
       </div>
       
       {renderErrorWithFallback()}
       
       <div className={styles.info}>
-        <p>Download your CV as a professionally formatted PDF document.</p>
-        <p>Choose your preferred template and page limit to customize the output.</p>
+        <h4>Professional CV Templates & Features</h4>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem', marginTop: '1rem' }}>
+          <div>
+            <strong>Layout Options:</strong>
+            <ul style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>
+              <li><strong>Classic:</strong> Traditional single-column, universal appeal</li>
+              <li><strong>Modern:</strong> Two-column with accent colors, tech-focused</li>
+              <li><strong>Minimal:</strong> Ultra-clean with maximum white space</li>
+              <li><strong>Executive:</strong> Formal layout for senior leadership</li>
+            </ul>
+          </div>
+          <div>
+            <strong>Specialized Templates:</strong>
+            <ul style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>
+              <li><strong>Creative:</strong> Bold design for creative industries</li>
+              <li><strong>Technical:</strong> Structured layout for engineering roles</li>
+              <li><strong>Academic:</strong> Research-focused for academic positions</li>
+              <li><strong>Compact:</strong> Dense layout maximizing content</li>
+            </ul>
+          </div>
+        </div>
+        <div style={{ marginTop: '1rem', padding: '1rem', backgroundColor: 'rgba(0, 123, 255, 0.05)', borderRadius: '6px' }}>
+          <strong>✨ Enhanced Features:</strong>
+          <ul style={{ marginTop: '0.5rem', fontSize: '0.9rem', columns: 2, columnGap: '2rem' }}>
+            <li>Smart date formatting (no more "Present")</li>
+            <li>Professional color schemes</li>
+            <li>Intelligent content prioritization</li>
+            <li>Template-specific section naming</li>
+            <li>Visual skill tags and highlights</li>
+            <li>Proper typography hierarchy</li>
+          </ul>
+        </div>
       </div>
     </div>
   );
