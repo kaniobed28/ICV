@@ -1,6 +1,7 @@
 import React from 'react';
 import styles from './PersonalInfoSection.module.css';
 import { isValidUrl, isValidEmail } from '../../../utils/formHelpers';
+import useAiUrlCorrection from '../../../hooks/useAiUrlCorrection';
 
 const PersonalInfoSection = ({ personalInfo, onChange }) => {
   const handleInputChange = (field, value) => {
@@ -11,6 +12,27 @@ const PersonalInfoSection = ({ personalInfo, onChange }) => {
   const isPortfolioValid = isValidUrl(personalInfo.portfolio);
   const isLinkedInValid = isValidUrl(personalInfo.linkedin);
   const isGitHubValid = isValidUrl(personalInfo.github);
+
+  // Use the AI URL correction hook for each URL field
+  const portfolioCorrection = useAiUrlCorrection();
+  const linkedInCorrection = useAiUrlCorrection();
+  const githubCorrection = useAiUrlCorrection();
+
+  // Handle AI correction for each URL field
+  const handleAiUrlCorrection = async (field, correctionHook, context) => {
+    const url = personalInfo[field];
+    const isFieldValid = field === 'portfolio' ? isPortfolioValid : 
+                         field === 'linkedin' ? isLinkedInValid : 
+                         field === 'github' ? isGitHubValid : true;
+    
+    if (isFieldValid || !url) return;
+    
+    const corrected = await correctionHook.correctInvalidUrl(url, context);
+    if (corrected) {
+      handleInputChange(field, corrected);
+      correctionHook.resetCorrection();
+    }
+  };
 
   return (
     <section className={styles.container}>
@@ -78,7 +100,20 @@ const PersonalInfoSection = ({ personalInfo, onChange }) => {
             onChange={(e) => handleInputChange('portfolio', e.target.value)}
           />
           {!isPortfolioValid && personalInfo.portfolio && (
-            <span className={styles.errorText}>Please enter a valid URL</span>
+            <div className={styles.errorContainer}>
+              <span className={styles.errorText}>Please enter a valid URL</span>
+              <button
+                type="button"
+                className={styles.aiCorrectButton}
+                onClick={() => handleAiUrlCorrection('portfolio', portfolioCorrection, 'Portfolio website')}
+                disabled={portfolioCorrection.isCorrecting}
+              >
+                {portfolioCorrection.isCorrecting ? 'Correcting...' : 'AI Correct'}
+              </button>
+              {portfolioCorrection.correctionError && (
+                <span className={styles.correctionError}>{portfolioCorrection.correctionError}</span>
+              )}
+            </div>
           )}
         </div>
         
@@ -93,7 +128,20 @@ const PersonalInfoSection = ({ personalInfo, onChange }) => {
             onChange={(e) => handleInputChange('linkedin', e.target.value)}
           />
           {!isLinkedInValid && personalInfo.linkedin && (
-            <span className={styles.errorText}>Please enter a valid URL</span>
+            <div className={styles.errorContainer}>
+              <span className={styles.errorText}>Please enter a valid URL</span>
+              <button
+                type="button"
+                className={styles.aiCorrectButton}
+                onClick={() => handleAiUrlCorrection('linkedin', linkedInCorrection, 'LinkedIn profile')}
+                disabled={linkedInCorrection.isCorrecting}
+              >
+                {linkedInCorrection.isCorrecting ? 'Correcting...' : 'AI Correct'}
+              </button>
+              {linkedInCorrection.correctionError && (
+                <span className={styles.correctionError}>{linkedInCorrection.correctionError}</span>
+              )}
+            </div>
           )}
         </div>
         
@@ -108,7 +156,20 @@ const PersonalInfoSection = ({ personalInfo, onChange }) => {
             onChange={(e) => handleInputChange('github', e.target.value)}
           />
           {!isGitHubValid && personalInfo.github && (
-            <span className={styles.errorText}>Please enter a valid URL</span>
+            <div className={styles.errorContainer}>
+              <span className={styles.errorText}>Please enter a valid URL</span>
+              <button
+                type="button"
+                className={styles.aiCorrectButton}
+                onClick={() => handleAiUrlCorrection('github', githubCorrection, 'GitHub profile')}
+                disabled={githubCorrection.isCorrecting}
+              >
+                {githubCorrection.isCorrecting ? 'Correcting...' : 'AI Correct'}
+              </button>
+              {githubCorrection.correctionError && (
+                <span className={styles.correctionError}>{githubCorrection.correctionError}</span>
+              )}
+            </div>
           )}
         </div>
       </div>

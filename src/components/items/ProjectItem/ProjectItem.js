@@ -1,6 +1,7 @@
 import React from 'react';
 import styles from './ProjectItem.module.css';
 import { isValidUrl } from '../../../utils/formHelpers';
+import useAiUrlCorrection from '../../../hooks/useAiUrlCorrection';
 
 const ProjectItem = ({ data, index, onChange, onRemove }) => {
   const handleInputChange = (field, value) => {
@@ -13,6 +14,26 @@ const ProjectItem = ({ data, index, onChange, onRemove }) => {
   };
 
   const isLinkValid = isValidUrl(data.projectLink);
+  
+  // Use the AI URL correction hook
+  const {
+    isCorrecting,
+    correctionError,
+    correctedUrl,
+    correctInvalidUrl,
+    resetCorrection
+  } = useAiUrlCorrection();
+
+  // Handle AI correction of the URL
+  const handleAiUrlCorrection = async () => {
+    if (isLinkValid || !data.projectLink) return;
+    
+    const corrected = await correctInvalidUrl(data.projectLink, 'Project link');
+    if (corrected) {
+      handleInputChange('projectLink', corrected);
+      resetCorrection();
+    }
+  };
 
   return (
     <div className={styles.container}>
@@ -38,7 +59,20 @@ const ProjectItem = ({ data, index, onChange, onRemove }) => {
               onChange={(e) => handleInputChange('projectLink', e.target.value)}
             />
             {!isLinkValid && data.projectLink && (
-              <span className={styles.errorText}>Please enter a valid URL</span>
+              <div className={styles.errorContainer}>
+                <span className={styles.errorText}>Please enter a valid URL</span>
+                <button
+                  type="button"
+                  className={styles.aiCorrectButton}
+                  onClick={handleAiUrlCorrection}
+                  disabled={isCorrecting}
+                >
+                  {isCorrecting ? 'Correcting...' : 'AI Correct'}
+                </button>
+                {correctionError && (
+                  <span className={styles.correctionError}>{correctionError}</span>
+                )}
+              </div>
             )}
           </div>
         </div>

@@ -1,0 +1,81 @@
+.cvDownloadManager {
+  margin-top: 30px;
+  border-top: 1px solid #e9ecef;
+  padding-top: 20px;
+}
+
+.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 10px;
+  border-radius: 4px;
+  margin-top: 15px;
+  border: 1px solid #f5c6cb;
+}
+
+.error p {
+  margin: 0 0 10px 0;
+}
+
+.errorHelp p {
+  margin: 0 0 5px 0;
+}
+
+.errorHelp ul {
+  margin: 5px 0 0 20px;
+  padding: 0;
+}
+
+.errorHelp li {
+  margin: 3px 0;
+}
+
+.errorActions {
+  margin: 10px 0;
+  text-align: center;
+}
+
+.fallbackButton {
+  background-color: #721c24;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.fallbackButton:hover {
+  background-color: #5a151d;
+}
+
+.fallbackButton:active {
+  background-color: #420f15;
+}
+
+.info {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  padding: 15px;
+  border-radius: 4px;
+  margin-top: 20px;
+  border: 1px solid #bee5eb;
+}
+
+.info p {
+  margin: 5px 0;
+}
+
+.note {
+  background-color: #fff3cd;
+  color: #856404;
+  padding: 10px;
+  border-radius: 4px;
+  margin-top: 15px;
+  border: 1px solid #ffeaa7;
+  font-size: 0.9em;
+}
+
+.note p {
+  margin: 0;
+}

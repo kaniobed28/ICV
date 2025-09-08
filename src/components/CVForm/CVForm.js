@@ -12,6 +12,9 @@ import EducationSection from '../sections/EducationSection/EducationSection';
 import CertificationsSection from '../sections/CertificationsSection/CertificationsSection';
 import ExtracurricularSection from '../sections/ExtracurricularSection/ExtracurricularSection';
 import LanguagesInterestsSection from '../sections/LanguagesInterestsSection/LanguagesInterestsSection';
+import CVDownloadManager from '../CVDownloadManager/CVDownloadManager';
+import useAiUrlCorrection from '../../hooks/useAiUrlCorrection';
+import { isValidUrl } from '../../utils/formHelpers';
 import {
   getInitialFormData,
   updatePersonalInfo,
@@ -45,6 +48,129 @@ const CVForm = () => {
     error: '',
     adaptationFeedback: null
   });
+
+  // AI URL correction hook
+  const {
+    isCorrectingAll,
+    correctionErrors,
+    correctAllInvalidUrls,
+    resetCorrection
+  } = useAiUrlCorrection();
+
+  // Collect all invalid URLs from the form data
+  const collectInvalidUrls = () => {
+    const invalidUrls = [];
+    
+    // Personal info URLs
+    if (formData.personalInfo.portfolio && !isValidUrl(formData.personalInfo.portfolio)) {
+      invalidUrls.push({
+        url: formData.personalInfo.portfolio,
+        context: 'Portfolio website',
+        field: 'portfolio',
+        section: 'personalInfo'
+      });
+    }
+    
+    if (formData.personalInfo.linkedin && !isValidUrl(formData.personalInfo.linkedin)) {
+      invalidUrls.push({
+        url: formData.personalInfo.linkedin,
+        context: 'LinkedIn profile',
+        field: 'linkedin',
+        section: 'personalInfo'
+      });
+    }
+    
+    if (formData.personalInfo.github && !isValidUrl(formData.personalInfo.github)) {
+      invalidUrls.push({
+        url: formData.personalInfo.github,
+        context: 'GitHub profile',
+        field: 'github',
+        section: 'personalInfo'
+      });
+    }
+    
+    // Project URLs
+    formData.projects.forEach((project, index) => {
+      if (project.projectLink && !isValidUrl(project.projectLink)) {
+        invalidUrls.push({
+          url: project.projectLink,
+          context: `Project link for "${project.projectName || 'Untitled Project'}"`,
+          field: 'projectLink',
+          section: 'projects',
+          index
+        });
+      }
+    });
+    
+    // Certification URLs
+    formData.certifications.forEach((cert, index) => {
+      if (cert.certLink && !isValidUrl(cert.certLink)) {
+        invalidUrls.push({
+          url: cert.certLink,
+          context: `Certification link for "${cert.certName || 'Untitled Certification'}"`,
+          field: 'certLink',
+          section: 'certifications',
+          index
+        });
+      }
+    });
+    
+    return invalidUrls;
+  };
+
+  // Handle correcting all invalid URLs
+  const handleCorrectAllUrls = async () => {
+    const invalidUrls = collectInvalidUrls();
+    
+    if (invalidUrls.length === 0) {
+      alert('No invalid URLs found!');
+      return;
+    }
+    
+    const results = await correctAllInvalidUrls(invalidUrls);
+    
+    // Update the form data with corrected URLs
+    let updatedFormData = { ...formData };
+    
+    results.forEach(result => {
+      if (result.correctedUrl) {
+        if (result.section === 'personalInfo') {
+          updatedFormData.personalInfo = {
+            ...updatedFormData.personalInfo,
+            [result.field]: result.correctedUrl
+          };
+        } else if (result.section === 'projects') {
+          const updatedProjects = [...updatedFormData.projects];
+          updatedProjects[result.index] = {
+            ...updatedProjects[result.index],
+            [result.field]: result.correctedUrl
+          };
+          updatedFormData.projects = updatedProjects;
+        } else if (result.section === 'certifications') {
+          const updatedCertifications = [...updatedFormData.certifications];
+          updatedCertifications[result.index] = {
+            ...updatedCertifications[result.index],
+            [result.field]: result.correctedUrl
+          };
+          updatedFormData.certifications = updatedCertifications;
+        }
+      }
+    });
+    
+    setFormData(updatedFormData);
+    
+    // Show results to user
+    const correctedCount = results.filter(r => r.correctedUrl).length;
+    const errorCount = results.filter(r => r.error).length;
+    
+    if (errorCount > 0) {
+      alert(`Corrected ${correctedCount} URLs. Failed to correct ${errorCount} URLs. Check individual fields for details.`);
+    } else {
+      alert(`Successfully corrected all ${correctedCount} invalid URLs!`);
+    }
+    
+    resetCorrection();
+  };
 
   // Personal info handlers
   const handlePersonalInfoChange = (field, value) => {
@@ -204,6 +330,9 @@ const CVForm = () => {
     }));
   };
 
+  // Count invalid URLs for display
+  const invalidUrlCount = collectInvalidUrls().length;
+
   return (
     <div className={styles.container}>
       <div className={styles.formWrapper}>
@@ -226,10 +355,25 @@ const CVForm = () => {
           onAdaptationFeedback={handleAdaptationFeedback}
         />
 
+        {/* AI Correct All Button */}
+        <div className={styles.aiCorrectAllContainer}>
+          <button
+            type="button"
+            className={styles.aiCorrectAllButton}
+            onClick={handleCorrectAllUrls}
+            disabled={isCorrectingAll || invalidUrlCount === 0}
+          >
+            {isCorrectingAll ? 'Correcting URLs...' : `AI Correct All URLs (${invalidUrlCount})`}
+          </button>
+          {isCorrectingAll && (
+            <span className={styles.aiCorrectAllStatus}>Processing URLs with AI...</span>
+          )}
+        </div>
+
         <form className={styles.form}>
           <PersonalInfoSection
             personalInfo={formData.personalInfo}
-            onPersonalInfoChange={handlePersonalInfoChange}
+            onChange={handlePersonalInfoChange}
           />
 
           <SummarySection
@@ -277,6 +421,12 @@ const CVForm = () => {
             interests={formData.interests}
             onLanguagesChange={(value) => handleFieldChange('languages', value)}
             onInterestsChange={(value) => handleFieldChange('interests', value)}
+          />
+          
+          {/* CV Download Manager */}
+          <CVDownloadManager 
+            formData={formData}
+            jobDescription={jobDescriptionState.current}
           />
         </form>
       </div>

@@ -20,6 +20,7 @@ import {
   performanceMonitor,
   optimizationUtils
 } from '../../utils/performanceOptimizations';
+import { isAPIKeyConfigured, getAPIKeyStatus } from './checkAPIKey';
 
 const AIAutoFill = ({ 
   onFormFill, 
@@ -43,6 +44,14 @@ const AIAutoFill = ({
   // Enhanced handleAIFill with comprehensive error handling and fallback behavior
   const handleAIFill = useCallback(async () => {
     try {
+      // Check if API key is configured
+      if (!isAPIKeyConfigured()) {
+        throw new CVAdaptationError(
+          'Gemini API key is not configured. Please set REACT_APP_GEMINI_API_KEY in your environment variables.',
+          ERROR_TYPES.AI_SERVICE_ERROR
+        );
+      }
+
       // Determine processing mode
       const hasJobDescription = jobDescription && jobDescription.trim();
       const hasCVText = aiInput && aiInput.trim();
@@ -199,6 +208,13 @@ const AIAutoFill = ({
   };
 
   const processJobOnlyGeneration = async (personalInfoData) => {
+    // Check if API key is configured
+    if (!isAPIKeyConfigured()) {
+      setError('Gemini API key is not configured. Please set REACT_APP_GEMINI_API_KEY in your environment variables.');
+      setIsLoading(false);
+      return;
+    }
+
     setIsLoading(true);
     setStatus('Generating CV from job description...');
     setError('');
@@ -266,6 +282,12 @@ const AIAutoFill = ({
   };
 
   const handleTestConnection = async () => {
+    // Check if API key is configured
+    if (!isAPIKeyConfigured()) {
+      setError('Gemini API key is not configured. Please set REACT_APP_GEMINI_API_KEY in your environment variables.');
+      return;
+    }
+
     setIsLoading(true);
     setStatus('Testing API connection...');
     setError('');
@@ -284,6 +306,14 @@ const AIAutoFill = ({
       setIsLoading(false);
     }
   };
+
+  // Check API key status on component mount
+  React.useEffect(() => {
+    const { configured, message } = getAPIKeyStatus();
+    if (!configured) {
+      setError(message);
+    }
+  }, []);
 
   return (
     <div className={styles.container}>
