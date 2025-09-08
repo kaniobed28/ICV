@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Form - Fill Your Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .form-section h2 {
+            font-size: 1.25rem; /* 20px */
+            font-weight: 600;
+            border-bottom: 2px solid #e2e8f0; /* slate-200 */
+            padding-bottom: 0.5rem; /* 8px */
+            margin-bottom: 1rem; /* 16px */
+            color: #1e293b; /* slate-800 */
+        }
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #cbd5e1; /* slate-300 */
+            border-radius: 0.375rem; /* rounded-md */
+            color: #334155; /* slate-700 */
+            background-color: white;
+            transition: border-color 0.2s;
+        }
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #2563eb; /* blue-600 */
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+        }
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            color: #475569; /* slate-600 */
+        }
+        .btn {
+             padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .add-btn { background-color: #16a34a; color: white; }
+        .add-btn:hover { background-color: #15803d; }
+        .remove-btn { background-color: #dc2626; color: white; }
+        .remove-btn:hover { background-color: #b91c1c; }
+        .ai-btn { background-color: #2563eb; color: white; }
+        .ai-btn:hover { background-color: #1d4ed8; }
+        .ai-btn:disabled { background-color: #94a3b8; cursor: not-allowed;}
+
+        .dynamic-item {
+            border: 1px solid #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .dynamic-item .remove-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+        .loader {
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid #FFF;
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+            margin-left: 0.5rem;
+        }
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 md:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 md:p-10 rounded-lg shadow-md">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-slate-900">CV Builder Form</h1>
+            <p class="mt-2 text-slate-600">Fill in your details manually or use the AI auto-fill feature below.</p>
+        </header>
+
+        <!-- AI AUTO-FILL SECTION -->
+        <section class="form-section bg-slate-50 p-6 rounded-lg mb-8">
+             <h2>AI Auto-Fill</h2>
+             <label for="ai-input">Paste your full CV text here:</label>
+             <textarea id="ai-input" rows="8" class="form-textarea" placeholder="Paste your CV content here..."></textarea>
+             <div class="mt-4 flex items-center">
+                <button type="button" id="ai-fill-btn" onclick="autofillWithAI()" class="btn ai-btn">
+                    Fill Form with AI
+                    <span id="ai-loader" class="loader hidden ml-2"></span>
+                </button>
+                <p id="ai-status" class="ml-4 text-sm text-slate-500"></p>
+             </div>
+        </section>
+
+
+        <form id="cv-form" class="space-y-8">
+            
+            <!-- HEADER SECTION -->
+            <section class="form-section">
+                <h2>Personal Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label for="fullName">Full Name</label><input type="text" id="fullName" class="form-input" placeholder="e.g., Kani Obed"></div>
+                    <div><label for="location">Location</label><input type="text" id="location" class="form-input" placeholder="e.g., Lille, France"></div>
+                    <div><label for="phone">Phone</label><input type="tel" id="phone" class="form-input" placeholder="e.g., +33 7 53 38 41 84"></div>
+                    <div><label for="email">Email</label><input type="email" id="email" class="form-input" placeholder="e.g., kaniobed28@gmail.com"></div>
+                    <div><label for="portfolio">Portfolio URL</label><input type="url" id="portfolio" class="form-input" placeholder="https://..."></div>
+                    <div><label for="linkedin">LinkedIn URL</label><input type="url" id="linkedin" class="form-input" placeholder="https://..."></div>
+                    <div><label for="github">GitHub URL</label><input type="url" id="github" class="form-input" placeholder="https://..."></div>
+                </div>
+            </section>
+
+            <!-- SUMMARY -->
+            <section class="form-section">
+                <h2>Summary</h2>
+                <label for="summary">Professional Summary</label>
+                <textarea id="summary" rows="4" class="form-textarea" placeholder="Write a brief summary about your professional background..."></textarea>
+            </section>
+
+            <!-- SKILLS -->
+            <section class="form-section">
+                <h2>Technical Skills</h2>
+                <div id="skills-container" class="space-y-4"></div>
+                <button type="button" onclick="addSkill()" class="btn add-btn mt-4">Add Skill Category</button>
+            </section>
+
+            <!-- EXPERIENCE -->
+            <section class="form-section">
+                <h2>Experience</h2>
+                <div id="experience-container" class="space-y-4"></div>
+                <button type="button" onclick="addExperience()" class="btn add-btn mt-4">Add Experience</button>
+            </section>
+
+            <!-- PROJECTS -->
+            <section class="form-section">
+                <h2>Personal Projects</h2>
+                <div id="projects-container" class="space-y-4"></div>
+                <button type="button" onclick="addProject()" class="btn add-btn mt-4">Add Project</button>
+            </section>
+
+            <!-- EDUCATION -->
+            <section class="form-section">
+                <h2>Education</h2>
+                <div id="education-container" class="space-y-4"></div>
+                <button type="button" onclick="addEducation()" class="btn add-btn mt-4">Add Education</button>
+            </section>
+
+            <!-- CERTIFICATIONS -->
+            <section class="form-section">
+                <h2>Certifications</h2>
+                <div id="certifications-container" class="space-y-4"></div>
+                <button type="button" onclick="addCertification()" class="btn add-btn mt-4">Add Certification</button>
+            </section>
+            
+            <!-- EXTRACURRICULAR -->
+            <section class="form-section">
+                <h2>Extracurricular Activities</h2>
+                <label for="extracurricular">List activities, one per line.</label>
+                <textarea id="extracurricular" rows="4" class="form-textarea" placeholder="e.g., President of the Civic Education Club – 2020"></textarea>
+            </section>
+            
+            <!-- LANGUAGES & INTERESTS -->
+             <section class="form-section">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                    <div>
+                        <h2>Languages</h2>
+                        <label for="languages">List languages, one per line.</label>
+                        <textarea id="languages" rows="3" class="form-textarea" placeholder="e.g., English: Native Proficiency"></textarea>
+                    </div>
+                    <div>
+                        <h2>Interests</h2>
+                        <label for="interests">List interests, one per line.</label>
+                        <textarea id="interests" rows="3" class="form-textarea" placeholder="e.g., Problem-solving and inventing"></textarea>
+                    </div>
+                </div>
+            </section>
+        </form>
+    </div>
+
+<script>
+    // --- Dynamic Form Item Management ---
+
+    function addItem(containerId, itemHTML, data) {
+        const container = document.getElementById(containerId);
+        const newItem = document.createElement('div');
+        newItem.className = 'dynamic-item';
+        newItem.innerHTML = itemHTML + '<button type="button" class="btn remove-btn" onclick="removeItem(this)">Remove</button>';
+        
+        // If data is provided, populate the new item's fields
+        if(data) {
+            Object.keys(data).forEach(key => {
+                const input = newItem.querySelector(`[data-key="${key}"]`);
+                if (input) {
+                    input.value = data[key];
+                }
+            });
+        }
+        
+        container.appendChild(newItem);
+    }
+
+    function removeItem(button) {
+        button.closest('.dynamic-item').remove();
+    }
+
+    function addSkill(data = null) {
+        const html = `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-1">
+                    <label>Category</label>
+                    <input type="text" class="form-input" data-key="category" placeholder="e.g., Languages">
+                </div>
+                <div class="md:col-span-2">
+                    <label>Skills (comma separated)</label>
+                    <input type="text" class="form-input" data-key="skillList" placeholder="e.g., Java, Python, Dart">
+                </div>
+            </div>`;
+        addItem('skills-container', html, data);
+    }
+
+    function addExperience(data = null) {
+        const html = `
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label>Title / Company</label><input type="text" class="form-input" data-key="titleCompany" placeholder="e.g., STEM – AHAVAH IT"></div>
+                    <div><label>Location & Dates</label><input type="text" class="form-input" data-key="locationDates" placeholder="e.g., Lille, France | April 2024 – April 2025"></div>
+                </div>
+                <div><label>Description / Responsibilities (one per line)</label><textarea rows="3" class="form-textarea" data-key="description" placeholder="- Developed a financial tracking application..."></textarea></div>
+            </div>`;
+        addItem('experience-container', html, data);
+    }
+
+    function addProject(data = null) {
+        const html = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div><label>Project Name</label><input type="text" class="form-input" data-key="projectName" placeholder="e.g., Campus Sell"></div>
+                <div><label>Project Link</label><input type="url" class="form-input" data-key="projectLink" placeholder="https://..."></div>
+            </div>
+            <div><label>Description</label><input type="text" class="form-input" data-key="description" placeholder="e.g., E-commerce platform for students, built with Flutter."></div>`;
+        addItem('projects-container', html, data);
+    }
+
+    function addEducation(data = null) {
+        const html = `
+            <div class="space-y-4">
+                 <div><label>Degree / Field of Study</label><input type="text" class="form-input" data-key="degree" placeholder="e.g., Master's in Software Development"></div>
+                 <div><label>Institution & Dates</label><input type="text" class="form-input" data-key="institution" placeholder="e.g., JUNIA ISEN, Lille, France | 2025 – 2026"></div>
+                 <div><label>Relevant Modules (comma separated)</label><input type="text" class="form-input" data-key="modules" placeholder="e.g., Artificial Intelligence, UNIX..."></div>
+            </div>`;
+        addItem('education-container', html, data);
+    }
+    
+    function addCertification(data = null) {
+        const html = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                 <div><label>Certification Name</label><input type="text" class="form-input" data-key="certName" placeholder="e.g., Docker Basics for DevOps"></div>
+                 <div><label>Verification Link</label><input type="url" class="form-input" data-key="certLink" placeholder="https://coursera.org/verify/..."></div>
+            </div>`;
+        addItem('certifications-container', html, data);
+    }
+
+    // Add one of each item by default to show the structure
+    window.onload = function() {
+        addSkill();
+        addExperience();
+        addProject();
+        addEducation();
+        addCertification();
+    };
+
+
+    // --- AI Auto-Fill Logic ---
+    
+    const API_KEY = ""; // Leave as is, it will be handled by the environment.
+    const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+
+    const cvSchema = {
+        type: "OBJECT",
+        properties: {
+            personalInfo: {
+                type: "OBJECT",
+                properties: {
+                    fullName: { type: "STRING" }, location: { type: "STRING" },
+                    phone: { type: "STRING" }, email: { type: "STRING" },
+                    portfolio: { type: "STRING" }, linkedin: { type: "STRING" },
+                    github: { type: "STRING" },
+                },
+            },
+            summary: { type: "STRING" },
+            skills: {
+                type: "ARRAY",
+                items: {
+                    type: "OBJECT",
+                    properties: { category: { type: "STRING" }, skillList: { type: "STRING" } },
+                },
+            },
+            experience: {
+                type: "ARRAY",
+                items: {
+                    type: "OBJECT",
+                    properties: { titleCompany: { type: "STRING" }, locationDates: { type: "STRING" }, description: { type: "STRING" } },
+                },
+            },
+            projects: {
+                type: "ARRAY",
+                items: {
+                    type: "OBJECT",
+                    properties: { projectName: { type: "STRING" }, projectLink: { type: "STRING" }, description: { type: "STRING" } },
+                },
+            },
+            education: {
+                type: "ARRAY",
+                items: {
+                    type: "OBJECT",
+                    properties: { degree: { type: "STRING" }, institution: { type: "STRING" }, modules: { type: "STRING" } },
+                },
+            },
+            certifications: {
+                type: "ARRAY",
+                items: {
+                    type: "OBJECT",
+                    properties: { certName: { type: "STRING" }, certLink: { type: "STRING" } },
+                },
+            },
+            extracurricular: { type: "STRING" },
+            languages: { type: "STRING" },
+            interests: { type: "STRING" },
+        },
+    };
+
+    async function autofillWithAI() {
+        const cvText = document.getElementById('ai-input').value;
+        if (!cvText.trim()) {
+            document.getElementById('ai-status').textContent = 'Please paste your CV text first.';
+            return;
+        }
+
+        const loader = document.getElementById('ai-loader');
+        const status = document.getElementById('ai-status');
+        const button = document.getElementById('ai-fill-btn');
+
+        loader.classList.remove('hidden');
+        button.disabled = true;
+        status.textContent = 'Parsing your CV...';
+
+        const prompt = `You are an expert CV parser. Analyze the following CV text and extract the information into a structured JSON format according to the provided schema. For sections like experience, education, or projects, create an array of objects. For bullet points under a job or project, combine them into a single string with each point starting on a new line. Here is the CV text:\n\n${cvText}`;
+
+        const payload = {
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+                responseMimeType: "application/json",
+                responseSchema: cvSchema,
+            },
+        };
+
+        try {
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+
+            if (!response.ok) {
+                throw new Error(`API Error: ${response.statusText}`);
+            }
+
+            const result = await response.json();
+            const jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (jsonText) {
+                const parsedData = JSON.parse(jsonText);
+                populateForm(parsedData);
+                status.textContent = 'Form filled successfully!';
+            } else {
+                 throw new Error("Could not parse CV. The response was empty.");
+            }
+        } catch (error) {
+            console.error('Error during AI autofill:', error);
+            status.textContent = `Error: ${error.message}`;
+        } finally {
+            loader.classList.add('hidden');
+            button.disabled = false;
+        }
+    }
+
+    function populateForm(data) {
+        // Simple fields
+        if (data.personalInfo) {
+            Object.keys(data.personalInfo).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) element.value = data.personalInfo[key] || '';
+            });
+        }
+        if (data.summary) {
+            document.getElementById('summary').value = data.summary;
+        }
+        
+        // Dynamic sections
+        const dynamicSections = {
+            'skills': { container: 'skills-container', addFunc: addSkill },
+            'experience': { container: 'experience-container', addFunc: addExperience },
+            'projects': { container: 'projects-container', addFunc: addProject },
+            'education': { container: 'education-container', addFunc: addEducation },
+            'certifications': { container: 'certifications-container', addFunc: addCertification }
+        };
+
+        Object.keys(dynamicSections).forEach(sectionKey => {
+            if (data[sectionKey] && Array.isArray(data[sectionKey])) {
+                const { container, addFunc } = dynamicSections[sectionKey];
+                document.getElementById(container).innerHTML = ''; // Clear existing items
+                data[sectionKey].forEach(item => addFunc(item));
+            }
+        });
+        
+        // Text areas
+        if(data.extracurricular) document.getElementById('extracurricular').value = data.extracurricular;
+        if(data.languages) document.getElementById('languages').value = data.languages;
+        if(data.interests) document.getElementById('interests').value = data.interests;
+    }
+</script>
+
+</body>
+</html>
+

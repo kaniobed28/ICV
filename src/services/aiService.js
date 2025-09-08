@@ -1,0 +1,274 @@
+// AI Service for CV parsing using Gemini API
+
+const API_KEY = process.env.REACT_APP_GEMINI_API_KEY;
+const API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent';
+
+// Retry configuration
+const MAX_RETRIES = 3;
+const RETRY_DELAY = 1000; // 1 second
+
+// Request timeout
+const REQUEST_TIMEOUT = 30000; // 30 seconds
+
+const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+const createPrompt = (cvText) => {
+  return `Parse the following CV/resume text and extract structured information. Return ONLY a valid JSON object with the following structure:
+
+{
+  "personalInfo": {
+    "fullName": "",
+    "location": "",
+    "phone": "",
+    "email": "",
+    "portfolio": "",
+    "linkedin": "",
+    "github": ""
+  },
+  "summary": "",
+  "skills": [
+    {
+      "category": "",
+      "skillList": ""
+    }
+  ],
+  "experience": [
+    {
+      "titleCompany": "",
+      "locationDates": "",
+      "description": ""
+    }
+  ],
+  "projects": [
+    {
+      "projectName": "",
+      "projectLink": "",
+      "description": ""
+    }
+  ],
+  "education": [
+    {
+      "degree": "",
+      "institution": "",
+      "modules": ""
+    }
+  ],
+  "certifications": [
+    {
+      "certName": "",
+      "certLink": ""
+    }
+  ],
+  "extracurricular": "",
+  "languages": "",
+  "interests": ""
+}
+
+CV Text:
+${cvText}
+
+Important: Return ONLY the JSON object, no additional text or formatting.`;
+};
+
+const validateParsedData = (data) => {
+  if (!data || typeof data !== 'object') {
+    throw new Error('Invalid data structure');
+  }
+
+  // Ensure required structure exists
+  const requiredFields = ['personalInfo', 'summary', 'skills', 'experience', 'projects', 'education', 'certifications', 'extracurricular', 'languages', 'interests'];
+  
+  for (const field of requiredFields) {
+    if (!(field in data)) {
+      data[field] = field === 'personalInfo' ? {} : (Array.isArray(data[field]) ? [] : '');
+    }
+  }
+
+  // Ensure arrays are arrays
+  const arrayFields = ['skills', 'experience', 'projects', 'education', 'certifications'];
+  arrayFields.forEach(field => {
+    if (!Array.isArray(data[field])) {
+      data[field] = [];
+    }
+  });
+
+  // Ensure personalInfo is an object
+  if (typeof data.personalInfo !== 'object' || data.personalInfo === null) {
+    data.personalInfo = {};
+  }
+
+  return data;
+};
+
+// Test function to verify API connectivity
+export const testAPIConnection = async () => {
+  if (!API_KEY) {
+    throw new Error('API key not configured');
+  }
+  
+  try {
+    const response = await fetch(`${API_URL}?key=${API_KEY}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      mode: 'cors',
+      body: JSON.stringify({
+        contents: [{
+          parts: [{
+            text: 'Hello, can you respond with just "API connection successful"?'
+          }]
+        }]
+      })
+    });
+    
+    console.log('API Test Response Status:', response.status);
+    console.log('API Test Response Headers:', [...response.headers.entries()]);
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('API Test Error Response:', errorText);
+      throw new Error(`API test failed: ${response.status} ${response.statusText}`);
+    }
+    
+    const result = await response.json();
+    console.log('API Test Success:', result);
+    return result;
+  } catch (error) {
+    console.error('API Test Error:', error);
+    throw error;
+  }
+};
+
+export const parseCV = async (cvText) => {
+  if (!cvText || typeof cvText !== 'string' || cvText.trim().length === 0) {
+    throw new Error('CV text is required and must be a non-empty string');
+  }
+
+  if (!API_KEY) {
+    throw new Error('Gemini API key is not configured. Please set REACT_APP_GEMINI_API_KEY in your environment variables.');
+  }
+
+  const prompt = createPrompt(cvText);
+
+  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
+
+      const response = await fetch(`${API_URL}?key=${API_KEY}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        mode: 'cors',
+        body: JSON.stringify({
+          contents: [{
+            parts: [{
+              text: prompt
+            }]
+          }],
+          generationConfig: {
+            temperature: 0.1,
+            topK: 1,
+            topP: 1,
+            maxOutputTokens: 2048,
+          },
+          safetySettings: [
+            {
+              category: "HARM_CATEGORY_HARASSMENT",
+              threshold: "BLOCK_MEDIUM_AND_ABOVE"
+            },
+            {
+              category: "HARM_CATEGORY_HATE_SPEECH",
+              threshold: "BLOCK_MEDIUM_AND_ABOVE"
+            },
+            {
+              category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+              threshold: "BLOCK_MEDIUM_AND_ABOVE"
+            },
+            {
+              category: "HARM_CATEGORY_DANGEROUS_CONTENT",
+              threshold: "BLOCK_MEDIUM_AND_ABOVE"
+            }
+          ]
+        }),
+        signal: controller.signal
+      });
+
+      clearTimeout(timeoutId);
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        console.error('API Error Details:', {
+          status: response.status,
+          statusText: response.statusText,
+          errorData: errorData
+        });
+        
+        if (response.status === 403) {
+          throw new Error('API key is invalid or has insufficient permissions. Please check your Gemini API key.');
+        } else if (response.status === 429) {
+          throw new Error('API rate limit exceeded. Please wait a moment and try again.');
+        } else if (response.status >= 500) {
+          throw new Error('Google AI service is temporarily unavailable. Please try again later.');
+        } else {
+          throw new Error(`API request failed: ${response.status} ${response.statusText}. ${errorData.error?.message || ''}`);
+        }
+      }
+
+      const result = await response.json();
+      
+      if (!result.candidates || !result.candidates[0] || !result.candidates[0].content) {
+        throw new Error('Invalid response structure from API');
+      }
+
+      const generatedText = result.candidates[0].content.parts[0].text;
+      
+      if (!generatedText) {
+        throw new Error('No content generated by API');
+      }
+
+      // Try to extract JSON from the response
+      let jsonMatch = generatedText.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) {
+        throw new Error('No valid JSON found in API response');
+      }
+
+      let parsedData;
+      try {
+        parsedData = JSON.parse(jsonMatch[0]);
+      } catch (parseError) {
+        throw new Error(`Failed to parse JSON response: ${parseError.message}`);
+      }
+
+      // Validate and normalize the data
+      const validatedData = validateParsedData(parsedData);
+      
+      return validatedData;
+
+    } catch (error) {
+      console.error(`Attempt ${attempt} failed:`, error);
+
+      if (attempt === MAX_RETRIES) {
+        // On final attempt, throw a user-friendly error
+        if (error.name === 'AbortError') {
+          throw new Error('Request timed out. Please try again with a shorter CV text.');
+        } else if (error.message.includes('API key')) {
+          throw error; // Re-throw API key errors as-is
+        } else if (error.message.includes('API request failed')) {
+          throw new Error('Failed to connect to AI service. Please check your internet connection and try again.');
+        } else if (error.message.includes('JSON')) {
+          throw new Error('AI service returned invalid data. Please try again or check your CV format.');
+        } else {
+          throw new Error('Failed to parse CV. Please try again or check your CV format.');
+        }
+      }
+
+      // Wait before retrying (exponential backoff)
+      await sleep(RETRY_DELAY * attempt);
+    }
+  }
+};
