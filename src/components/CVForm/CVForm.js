@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import styles from './CVForm.module.css';
 import AIAutoFill from '../AIAutoFill/AIAutoFill';
+import JobDescriptionManager from '../JobDescriptionManager/JobDescriptionManager';
 import Header from '../Header/Header';
 import PersonalInfoSection from '../sections/PersonalInfoSection/PersonalInfoSection';
 import SummarySection from '../sections/SummarySection/SummarySection';
@@ -11,9 +12,9 @@ import EducationSection from '../sections/EducationSection/EducationSection';
 import CertificationsSection from '../sections/CertificationsSection/CertificationsSection';
 import ExtracurricularSection from '../sections/ExtracurricularSection/ExtracurricularSection';
 import LanguagesInterestsSection from '../sections/LanguagesInterestsSection/LanguagesInterestsSection';
-import { 
-  getInitialFormData, 
-  updatePersonalInfo, 
+import {
+  getInitialFormData,
+  updatePersonalInfo,
   updateFormField,
   addItemToArray,
   removeItemFromArray,
@@ -28,6 +29,22 @@ import {
 
 const CVForm = () => {
   const [formData, setFormData] = useState(getInitialFormData());
+
+  // Job description state
+  const [jobDescriptionState, setJobDescriptionState] = useState({
+    current: '',
+    saved: [],
+    isActive: false,
+    lastUsed: null
+  });
+
+  // AI processing state
+  const [aiState, setAiState] = useState({
+    isLoading: false,
+    status: '',
+    error: '',
+    adaptationFeedback: null
+  });
 
   // Personal info handlers
   const handlePersonalInfoChange = (field, value) => {
@@ -141,66 +158,121 @@ const CVForm = () => {
     handleCertificationsChange(newCertifications);
   };
 
+  // Job description handlers
+  const handleJobDescriptionChange = (newDescription) => {
+    setJobDescriptionState(prev => ({
+      ...prev,
+      current: newDescription,
+      isActive: Boolean(newDescription && newDescription.trim())
+    }));
+  };
+
+  const handleSaveJobDescription = (jobDescriptionData) => {
+    setJobDescriptionState(prev => ({
+      ...prev,
+      saved: [...prev.saved, jobDescriptionData]
+    }));
+  };
+
+  const handleLoadJobDescription = (description) => {
+    setJobDescriptionState(prev => ({
+      ...prev,
+      current: description,
+      isActive: Boolean(description && description.trim()),
+      lastUsed: new Date().toISOString()
+    }));
+  };
+
+  const handleDeleteJobDescription = (id) => {
+    setJobDescriptionState(prev => ({
+      ...prev,
+      saved: prev.saved.filter(desc => desc.id !== id)
+    }));
+  };
+
   // AI auto-fill handler
   const handleAIFormFill = (aiData) => {
     const transformedData = transformAIDataToFormData(aiData);
     setFormData(transformedData);
   };
 
+  // Adaptation feedback handler
+  const handleAdaptationFeedback = (feedback) => {
+    setAiState(prev => ({
+      ...prev,
+      adaptationFeedback: feedback
+    }));
+  };
+
   return (
     <div className={styles.container}>
       <div className={styles.formWrapper}>
         <Header />
-        
-        <AIAutoFill onFormFill={handleAIFormFill} />
+
+        <JobDescriptionManager
+          jobDescription={jobDescriptionState}
+          onJobDescriptionChange={handleJobDescriptionChange}
+          onSaveJobDescription={handleSaveJobDescription}
+          onLoadJobDescription={handleLoadJobDescription}
+          onDeleteJobDescription={handleDeleteJobDescription}
+          adaptationFeedback={aiState.adaptationFeedback}
+          isProcessing={aiState.isLoading}
+        />
+
+        <AIAutoFill
+          onFormFill={handleAIFormFill}
+          jobDescription={jobDescriptionState.current}
+          isJobAdaptationActive={jobDescriptionState.isActive}
+          onAdaptationFeedback={handleAdaptationFeedback}
+        />
 
         <form className={styles.form}>
-          <PersonalInfoSection 
+          <PersonalInfoSection
             personalInfo={formData.personalInfo}
             onPersonalInfoChange={handlePersonalInfoChange}
           />
 
-          <SummarySection 
+          <SummarySection
             summary={formData.summary}
             onSummaryChange={(value) => handleFieldChange('summary', value)}
           />
 
-          <SkillsSection 
+          <SkillsSection
             skills={formData.skills}
             onSkillsChange={handleSkillsChange}
             onAddSkill={addSkill}
           />
 
-          <ExperienceSection 
+          <ExperienceSection
             experience={formData.experience}
             onExperienceChange={handleExperienceChange}
             onAddExperience={addExperience}
           />
 
-          <ProjectsSection 
+          <ProjectsSection
             projects={formData.projects}
             onProjectsChange={handleProjectsChange}
             onAddProject={addProject}
           />
 
-          <EducationSection 
+          <EducationSection
             education={formData.education}
             onEducationChange={handleEducationChange}
             onAddEducation={addEducation}
           />
 
-          <CertificationsSection 
+          <CertificationsSection
             certifications={formData.certifications}
             onCertificationsChange={handleCertificationsChange}
             onAddCertification={addCertification}
           />
 
-          <ExtracurricularSection 
+          <ExtracurricularSection
             extracurricular={formData.extracurricular}
             onExtracurricularChange={(value) => handleFieldChange('extracurricular', value)}
           />
 
-          <LanguagesInterestsSection 
+          <LanguagesInterestsSection
             languages={formData.languages}
             interests={formData.interests}
             onLanguagesChange={(value) => handleFieldChange('languages', value)}

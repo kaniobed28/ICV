@@ -24,6 +24,84 @@
   line-height: 1.5;
 }
 
+.adaptationNote {
+  color: #059669;
+  font-weight: 500;
+}
+
+.jobAdaptationStatus {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f0f9ff;
+  border: 1px solid #7dd3fc;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.adaptationIcon {
+  font-size: 20px;
+}
+
+.adaptationContent {
+  flex: 1;
+}
+
+.adaptationContent strong {
+  color: #0c4a6e;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.adaptationContent p {
+  color: #0369a1;
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.modeSelector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+.modeLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.modeSelect {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+}
+
+.modeSelect:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.modeSelect:disabled {
+  background-color: #f9fafb;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
 .inputSection {
   margin-bottom: 1rem;
 }
@@ -102,6 +180,14 @@
 
 .fillButton.loading {
   background-color: #6b7280;
+}
+
+.fillButton.adapted {
+  background-color: #059669;
+}
+
+.fillButton.adapted:hover:not(:disabled) {
+  background-color: #047857;
 }
 
 .clearButton {
@@ -221,4 +307,38 @@
 
 .tipsList li:last-child {
   margin-bottom: 0;
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .actions {
+    flex-direction: column;
+  }
+  
+  .modeSelector {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  
+  .jobAdaptationStatus {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .dialogContent {
+    width: 95%;
+    padding: 20px;
+  }
+  
+  .dialogActions {
+    flex-direction: column;
+  }
 }

@@ -1,0 +1,383 @@
+/* Performance Dashboard Styles */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.dashboard {
+  background: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f7fafc;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #718096;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.closeButton:hover {
+  background: #e2e8f0;
+  color: #2d3748;
+}
+
+.content {
+  padding: 24px;
+  max-height: calc(90vh - 80px);
+  overflow-y: auto;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 16px 0;
+}
+
+/* Cache Statistics */
+.cacheGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.cacheCard {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.cacheTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 12px 0;
+}
+
+.cacheStats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.statItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: #4a5568;
+}
+
+.statValue {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.progressBar {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #48bb78 0%, #38a169 50%, #2f855a 100%);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.efficiency {
+  font-size: 12px;
+  color: #718096;
+  text-align: center;
+}
+
+.cacheActions {
+  display: flex;
+  gap: 12px;
+}
+
+.clearButton,
+.refreshButton {
+  background: #4299e1;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.clearButton {
+  background: #e53e3e;
+}
+
+.clearButton:hover {
+  background: #c53030;
+}
+
+.refreshButton:hover {
+  background: #3182ce;
+}
+
+/* Performance Monitoring */
+.monitoringControls {
+  margin-bottom: 16px;
+}
+
+.monitorButton {
+  background: #48bb78;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.monitorButton:hover:not(:disabled) {
+  background: #38a169;
+}
+
+.monitorButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.monitorButton.monitoring {
+  background: #ed8936;
+  animation: pulse 2s infinite;
+}
+
+.metricsContainer {
+  background: #1a202c;
+  border-radius: 6px;
+  padding: 16px;
+  min-height: 200px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.noMetrics {
+  color: #a0aec0;
+  text-align: center;
+  font-size: 14px;
+  padding: 40px 20px;
+}
+
+.metricsList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metricItem {
+  display: flex;
+  gap: 12px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.metricTime {
+  color: #68d391;
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.metricMessage {
+  color: #e2e8f0;
+  flex: 1;
+}
+
+/* Performance Tips */
+.tipsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: #ebf8ff;
+  border: 1px solid #bee3f8;
+  border-radius: 6px;
+}
+
+.tipIcon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.tipText {
+  font-size: 14px;
+  color: #2c5282;
+  line-height: 1.5;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dashboard {
+    width: 95%;
+    margin: 16px;
+  }
+  
+  .header {
+    padding: 16px 20px;
+  }
+  
+  .content {
+    padding: 20px;
+  }
+  
+  .cacheGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .cacheActions {
+    flex-direction: column;
+  }
+  
+  .clearButton,
+  .refreshButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    max-height: 100vh;
+  }
+  
+  .header {
+    padding: 12px 16px;
+  }
+  
+  .content {
+    padding: 16px;
+  }
+  
+  .title {
+    font-size: 18px;
+  }
+  
+  .metricsContainer {
+    min-height: 150px;
+    max-height: 200px;
+  }
+  
+  .metricItem {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .metricTime {
+    min-width: auto;
+  }
+}
+
+/* Scrollbar Styling */
+.content::-webkit-scrollbar,
+.metricsContainer::-webkit-scrollbar {
+  width: 6px;
+}
+
+.content::-webkit-scrollbar-track,
+.metricsContainer::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.content::-webkit-scrollbar-thumb,
+.metricsContainer::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+.content::-webkit-scrollbar-thumb:hover,
+.metricsContainer::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+.metricsContainer::-webkit-scrollbar-track {
+  background: #2d3748;
+}
+
+.metricsContainer::-webkit-scrollbar-thumb {
+  background: #4a5568;
+}
+
+.metricsContainer::-webkit-scrollbar-thumb:hover {
+  background: #718096;
+}

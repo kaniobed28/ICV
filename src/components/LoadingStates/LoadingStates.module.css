@@ -1,0 +1,395 @@
+/* LoadingStates Component Styles */
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+}
+
+.inline {
+  position: relative;
+}
+
+.content {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 100%;
+}
+
+/* Loading State Styles */
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.iconContainer {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.loadingIcon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e2e8f0;
+  border-top: 3px solid #4299e1;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+.loadingContent {
+  width: 100%;
+}
+
+.loadingTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 16px 0;
+}
+
+/* Progress Bar Styles */
+.progressContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.progressBar {
+  flex: 1;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #4299e1;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progressBar.primary .progressFill {
+  background: #4299e1;
+}
+
+.progressBar.success .progressFill {
+  background: #48bb78;
+}
+
+.progressBar.warning .progressFill {
+  background: #ed8936;
+}
+
+.progressBar.error .progressFill {
+  background: #f56565;
+}
+
+.progressText {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a5568;
+  min-width: 35px;
+  text-align: right;
+}
+
+/* Processing Steps Styles */
+.processingSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #4a5568;
+}
+
+.stepIcon {
+  font-size: 12px;
+  width: 16px;
+  text-align: center;
+}
+
+.stepText {
+  flex: 1;
+}
+
+/* Error State Styles */
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.errorIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.errorContent {
+  width: 100%;
+}
+
+.errorTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e53e3e;
+  margin: 0 0 8px 0;
+}
+
+.errorMessage {
+  font-size: 14px;
+  color: #4a5568;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+}
+
+.errorActions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Button Styles */
+.retryButton {
+  background: #4299e1;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.retryButton:hover {
+  background: #3182ce;
+}
+
+.cancelButton {
+  background: transparent;
+  color: #718096;
+  border: 1px solid #e2e8f0;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancelButton:hover {
+  background: #f7fafc;
+  border-color: #cbd5e0;
+  color: #4a5568;
+}
+
+/* Simple Spinner Styles */
+.simpleSpinner {
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+
+.simpleSpinner.small {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e2e8f0;
+  border-top: 2px solid #4299e1;
+}
+
+.simpleSpinner.medium {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #e2e8f0;
+  border-top: 3px solid #4299e1;
+}
+
+.simpleSpinner.large {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e2e8f0;
+  border-top: 3px solid #4299e1;
+}
+
+.simpleSpinner.primary {
+  border-top-color: #4299e1;
+}
+
+.simpleSpinner.success {
+  border-top-color: #48bb78;
+}
+
+.simpleSpinner.warning {
+  border-top-color: #ed8936;
+}
+
+.simpleSpinner.error {
+  border-top-color: #f56565;
+}
+
+/* Status Indicator Styles */
+.statusIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.statusIndicator.success {
+  background: #c6f6d5;
+  color: #22543d;
+}
+
+.statusIndicator.warning {
+  background: #feebc8;
+  color: #744210;
+}
+
+.statusIndicator.error {
+  background: #fed7d7;
+  color: #742a2a;
+}
+
+.statusIndicator.info {
+  background: #bee3f8;
+  color: #2c5282;
+}
+
+.statusIcon {
+  font-size: 16px;
+}
+
+.statusMessage {
+  flex: 1;
+}
+
+/* Animations */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .content {
+    padding: 20px;
+    margin: 16px;
+  }
+  
+  .loadingIcon {
+    font-size: 28px;
+  }
+  
+  .errorIcon {
+    font-size: 40px;
+  }
+  
+  .errorActions {
+    flex-direction: column;
+  }
+  
+  .retryButton,
+  .cancelButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: 16px;
+    margin: 12px;
+  }
+  
+  .loadingTitle,
+  .errorTitle {
+    font-size: 16px;
+  }
+  
+  .processingSteps {
+    font-size: 13px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .progressBar {
+    border: 1px solid #000;
+  }
+  
+  .spinner,
+  .simpleSpinner {
+    border-color: #000;
+    border-top-color: #0066cc;
+  }
+  
+  .statusIndicator {
+    border: 1px solid currentColor;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .simpleSpinner {
+    animation: none;
+  }
+  
+  .progressFill {
+    transition: none;
+  }
+  
+  .retryButton,
+  .cancelButton {
+    transition: none;
+  }
+}

@@ -1,0 +1,443 @@
+/* JobDescriptionStatus Component Styles */
+
+.container {
+  padding: 20px;
+  background: #ffffff;
+  min-height: 400px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0;
+}
+
+.statusBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.statusBadge.active {
+  background: #c6f6d5;
+  color: #22543d;
+}
+
+.statusBadge.inactive {
+  background: #fed7d7;
+  color: #742a2a;
+}
+
+.statusIcon {
+  font-size: 14px;
+}
+
+.statusText {
+  white-space: nowrap;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Section Styles */
+.section {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 12px 0;
+}
+
+/* Metrics Styles */
+.metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.metricLabel {
+  font-size: 14px;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.metricValue {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.metricValue.activeValue {
+  color: #38a169;
+}
+
+.metricValue.inactiveValue {
+  color: #e53e3e;
+}
+
+/* Match Score Styles */
+.matchScore {
+  margin-bottom: 16px;
+}
+
+.scoreHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.scoreLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a5568;
+}
+
+.scoreValue {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.scoreValue.scoreExcellent {
+  color: #38a169;
+}
+
+.scoreValue.scoreGood {
+  color: #3182ce;
+}
+
+.scoreValue.scoreFair {
+  color: #d69e2e;
+}
+
+.scoreValue.scorePoor {
+  color: #e53e3e;
+}
+
+.scoreBar {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.scoreProgress {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.scoreProgress.scoreExcellent {
+  background: #38a169;
+}
+
+.scoreProgress.scoreGood {
+  background: #3182ce;
+}
+
+.scoreProgress.scoreFair {
+  background: #d69e2e;
+}
+
+.scoreProgress.scorePoor {
+  background: #e53e3e;
+}
+
+/* Skills and Keywords Styles */
+.skillsSection,
+.keywordsSection {
+  margin-bottom: 16px;
+}
+
+.skillsTitle,
+.keywordsTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 8px 0;
+}
+
+.skillsTags,
+.keywordsTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skillTag {
+  background: #bee3f8;
+  color: #2c5282;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.keywordTag {
+  background: #c6f6d5;
+  color: #22543d;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Reorder Section Styles */
+.reorderSection {
+  margin-bottom: 16px;
+}
+
+.reorderTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 8px 0;
+}
+
+.reorderList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reorderItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 13px;
+  color: #4a5568;
+}
+
+.reorderIcon {
+  color: #718096;
+  font-size: 12px;
+}
+
+/* Suggestions Styles */
+.suggestionsSection {
+  margin-bottom: 16px;
+}
+
+.suggestionsTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 8px 0;
+}
+
+.suggestionsList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestionItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13px;
+  color: #4a5568;
+  line-height: 1.4;
+}
+
+.suggestionIcon {
+  font-size: 14px;
+  margin-top: 1px;
+}
+
+/* Generated Notice Styles */
+.generatedNotice {
+  background: #fef5e7;
+  border: 1px solid #f6e05e;
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.generatedIcon {
+  font-size: 16px;
+}
+
+.generatedText {
+  font-size: 13px;
+  color: #744210;
+  line-height: 1.4;
+}
+
+/* Empty States */
+.noFeedback,
+.inactiveState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  min-height: 200px;
+}
+
+.noFeedbackIcon,
+.inactiveIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+
+.noFeedbackText h4,
+.inactiveText h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 8px 0;
+}
+
+.noFeedbackText p,
+.inactiveText p {
+  font-size: 14px;
+  color: #718096;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .statusBadge {
+    align-self: flex-start;
+  }
+  
+  .metrics {
+    gap: 6px;
+  }
+  
+  .metric {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 6px 0;
+  }
+  
+  .scoreHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .skillsTags,
+  .keywordsTags {
+    gap: 4px;
+  }
+  
+  .noFeedback,
+  .inactiveState {
+    padding: 30px 16px;
+    min-height: 150px;
+  }
+  
+  .noFeedbackIcon,
+  .inactiveIcon {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 12px;
+  }
+  
+  .section {
+    padding: 12px;
+  }
+  
+  .title {
+    font-size: 16px;
+  }
+  
+  .statusBadge {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  
+  .scoreValue {
+    font-size: 16px;
+  }
+  
+  .skillTag,
+  .keywordTag {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+}
+
+/* Focus styles for accessibility */
+.container:focus-within {
+  outline: 2px solid #4299e1;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .section {
+    border-width: 2px;
+  }
+  
+  .scoreBar {
+    border: 1px solid #000;
+  }
+  
+  .skillTag,
+  .keywordTag {
+    border: 1px solid currentColor;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .scoreProgress {
+    transition: none;
+  }
+}
